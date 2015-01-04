@@ -1,7 +1,5 @@
 # Violet
 
-"Exception in thread "main" java.lang.NULLPointerException"
-- Every Java Program Ever Made
+Project Violet is a Compiler and IDE that can be considered in three parts: the graphical interface, the underlying compiler, and the code-optimizing neural network. The interface contains a directory panel, output panel, menu bar, dialogs, and tab-based text area. . The compiler contains a scanner, parser, and semantic analyzer. All three of these were designed with only the standard Java library, primarily the data structures there within. The neural network is a self-organizing map trained on accepted elegant code. The information that follows is a description of the features of the program, including some complexity analysis on the major features.
 
-
-The Introduction
+We use, among many others, the Builder Pattern, Visitor Pattern, and Observer Pattern extensively, as discussed in the body of this document. We further employ the Factory Pattern, Null Object Pattern, Singleton Pattern, and Expert Pattern to make our code as elegant as possible. We offer citations where relevant.
