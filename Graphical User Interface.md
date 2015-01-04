@@ -49,6 +49,34 @@ The newest version handles a pressing inelegance . how to decide how to stylize 
 
 An attentive and picky skeptic might complain that we have now removed what was before an important quality of the Rule classes – immutability. In some cases, Token fields are allowed to be public only because they are final. The fact that the property itself is final does not really undo the fact that the value of the property can change. Technically, this is true, but technically, nothing is ever “immutable” in Java without tremendous and unnecessary work. By “immutable,” we mean “largely” immutable.
 
+**Example: Consequence of Weaker Immutability**
+
+From (Skrien 2008), 150, we have that
+
+> …consider a class in which its objects are immutable. In that case, you typically want to consider two objects > to be equal if their final fields are equal
+
+Technically, the style is a final, but not immutable field; we ignore it when determining equality; the final enumerated type of the Lexing Token (which has received the result of the Rule) is used instead.. The “guaranteed behavior” that Skrien explains makes immutable objects shareable is thus preserved by our change.
+
+In a further push towards elegance, we have applied the **Factory Pattern** to the Lexing Rules, so that every scanner does not construct a new collection of rules. This, in two steps, protects the constructors of the Rules and, as (Bloch 2001) explains, “Reuse can be both faster and more stylish. An object can always be reused if it is immutable. Subtle pitfalls in mis-claiming mutability, like violations of clone architecture are not relevant here. Where Bloch advises against making even immutable fields final (49), we are very confident that we will not need additional getter functionalities. [4]
+
+We note the logical trap here, that because the side effects are preserved that the cause is also preserved, but more mention this as an Object Oriented point of interest rather than a proof of rightness. Bloch.s definition of immutability on page 51 is not technically met by most of my ¡°immutable¡± classes.
+
+**Utility Window Abstraction**
+
+One simple way to improve the readability of the code was to add an abstract utility window class. This class allows for new utility windows, like the Preferences dialog showed in Figure 2.5, to be created very concisely, and greatly reduces code reuse in its constituents. The abstract class can also be anonymously populated for very simple dialogs like error messages that don.t require their own class file.
+
+**Threading the Parser**
+
+Threading the Parser
+For very large files, the parser can take up to seconds. Although that seems subtle, if the Parser is run once a second or so, it is noticeable and annoying. To subvert this handicap, we put run the parser on its own thread. All Visitors are given their own observable list (which doesn.t really fit with the visitor pattern but oh well) which they can populate with error messages or the like. After the Parser thread has executed, it grabs those messages and handles them . Java FX expressly forbids other threads from modifying a Stage or its sub-nodes. We don.t allow multiple parsing threads to spawn at once, as that would be silly and superfluous, not to mention slow down the process dramatically. The Threads are managed via a separate Thread Factory Class
+
+### Error Reporting
+
+There are three ways to report errors in the GUI.
+
+1. As discussed, the output panel gives some error messages, though this is typically reserved for when running a project.
+
+2. Also as discussed, rich text can be used to indicate a bad token; when the scanner finds a LEX_ERROR, that word is bolded, underlined, and set in red.
 
 
 ***
@@ -60,3 +88,5 @@ An attentive and picky skeptic might complain that we have now removed what was 
 [2] The word "grossly" here is a thin guise over my bias. I did review the new mechanism and it seemed very hard to work with. If I change my mind about that later, don't hold it against me, please
 
 [3] I've been told the <pre> tag might alleviate this bother, though I haven't been able to implement that
+
+[4] Read: InteliJ has a "refactor" for that anyway
