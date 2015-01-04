@@ -35,8 +35,28 @@ The implementation has subtlety. The Java FX support for rich text fields is gro
 
 On the other hand, the plain java text editor supports all the normal functionalities that an input field for text would require – caret tracking, input retrieval, selection control, etc. It has no rich text functionality whatsoever.
 
-Our solution is to extend the plain text editor in a class called RichTextArea. Internally, we also store an HTMLView; we add the method addToTab parameterized by an FX Tab; the method adds both the HTMLView and the TextArea to a StackPane in that order, and places the StackPane into the Tab. Importantly, **the HTMLView is disabled**. Thus, though one sees the HTMLView (it‟s on top), they type into the normal TextArea. We use the _Observer Pattern_, binding to any changes in the plain editor a linkage method that adds that text to the HTML editor. The linkage method must loop through and convert HTML specific characters to their encodings and do other menial tasks,3 which includes modifying key characters (like changing “>” to “&lt”).
+Our solution is to extend the plain text editor in a class called RichTextArea. Internally, we also store an HTMLView; we add the method addToTab parameterized by an FX Tab; the method adds both the HTMLView and the TextArea to a StackPane in that order, and places the StackPane into the Tab. Importantly, **the HTMLView is disabled**. Thus, though one sees the HTMLView (it‟s on top), they type into the normal TextArea. We use the _Observer Pattern_, binding to any changes in the plain editor a linkage method that adds that text to the HTML editor. The linkage method must loop through and convert HTML specific characters to their encodings and do other menial tasks, [3] which includes modifying key characters (like changing “>” to “&lt”).
+
+_The user types plain text into an TextEditor and HTML-rich text is displayed in a view. Our structure is at heart an editor, with a pretty viewer on top. There are no unsafe practices involved here._
+
+Isn't there a hit in efficiency - an O(n) operation added where n is the number of characters? **No.**.
+
+We take the opportunity of looping through to drop text from the plain editor into the HTML editor and run the text through the Scanner/Lexer . something we would have had to do anyway. Thus, we aren.t adjusting the time complexity of our text editing by including this procedure. The tokens returned from the scanner are the ones used to determine enhancement relevance; only after the scanner has figured out the importance of a character sequence is that sequence passed onto the HTML editor for submission.
+
+### Other Elegance Enhancements
+
+The newest version handles a pressing inelegance . how to decide how to stylize text in a dynamic and efficient way. Instead of using a map of token ids to styles or an equivalent series of conditionals, we assign to each Lexer Rule a style in the form of an observable string the value of which gets passed to a Lexer Token at its construction. Not only can the Rule.s string be watched for changes, but it allows for an extremely easy way to add functionality for choosing color schemes, which is done through the Preferences dialog. It is slightly tricky to manage the color of a mutable Lexer Rule . like a rule for recognizing strings, but amounts to more thought than work.
+
+An attentive and picky skeptic might complain that we have now removed what was before an important quality of the Rule classes – immutability. In some cases, Token fields are allowed to be public only because they are final. The fact that the property itself is final does not really undo the fact that the value of the property can change. Technically, this is true, but technically, nothing is ever “immutable” in Java without tremendous and unnecessary work. By “immutable,” we mean “largely” immutable.
+
+
+
+***
+
 ## Footnotes
 
 [1] In order to highlight the text. They are not abstract, so not technically required
+
 [2] The word "grossly" here is a thin guise over my bias. I did review the new mechanism and it seemed very hard to work with. If I change my mind about that later, don't hold it against me, please
+
+[3] I've been told the <pre> tag might alleviate this bother, though I haven't been able to implement that
