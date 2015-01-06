@@ -162,7 +162,7 @@ The interface uses several tools to report an eclectic range of possible errors 
 Figure 8: Directory of exceptions thrown and their handling
 
 | Method of Handling   | Type of Problem           | Possible Cause |
-| -------------------- |:-------------------------:| --------------:|
+| -------------------- |-------------------------| --------------|
 | Output Panel         | Built-in loading problem           | Missing Lang directory or jr.rt; IO failure; JVM cannot dynamically load String class. (These are posted at program execution) |
 | Pop-Up               | Neural Construction                | Can only occur if retraining the Neural Network, which should not be done by user.  |
 | Written to Error Log | All **known** possible errors      | Io problem reading and writing protected or in-use data; Important visitor cannot find class object relating to class; Built-in class compile has a failure; Close-request fails for top-level DesktopController; Preferences critically corrupted; Neural Netowrk experienced a failure, like mismatched matrix dimensionality due to corrupted code or mismatched program versions |
