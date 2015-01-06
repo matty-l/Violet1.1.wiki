@@ -52,7 +52,7 @@ _**(Practical)Strategy III**_: We offer a third strategy that does not technical
 
 Consider two classes that implement the visitor pattern, but one that makes use of many more types of nodes than the other; this vectorization would consider them drastically different simply because there were more occurrences of certain expression patterns, even though that frequency was a consequence of the fact that there were more methods in one class than the other. Thus, for method-derivative quantities, e.g., number of conditional expressions, while loops, etc., this strategy is considerably refined by normalizing against the number of methods in the program. Including the number of type declarations, with varying degrees of specificity, also refines the method. [13]
 
-**_Apparent Shortcomings of Strategy #3 _**
+**_Apparent Shortcomings of Strategy #3_**
 
 Consider two methods of simple consecutive assignment statements of the same value but not the same order. It could be argued that these two methods should in fact be treated as equivalent, that rule #3 is too strongly stated, and that consequently 𝑺𝒕𝒓𝒂𝒕𝒆𝒈𝒚 𝑰𝑰𝑰 should be accepted. However, consider if those assignment statements affected fields – mismanaged threads could in fact derive different results if the operations are executed, in parallel, in a different order. More broadly, it is far too difficult to surmise at compilation which orderings are important and which aren’t. For this reason, Strategy III, despite its benefits and simplicity, might not be considered optimal. We will use it despite these faults because of its implementation benefits, and find it to be quite effective. We resolve these shortcomings at the end of this section.
 
