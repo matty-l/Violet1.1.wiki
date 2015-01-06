@@ -6,7 +6,7 @@
 
 ***
 
-[Neural Analytics](https://github.com/matty-l/Violet1.1/wiki/Compiler)
+[Neural Analytics](https://github.com/matty-l/Violet1.1/wiki/Advanced-Analysis---Neural-Learning)
 
 ***
 
