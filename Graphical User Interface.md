@@ -155,12 +155,6 @@ Figure 7: Summary of Important Accelerators
 | Alt+F4        | Close Program |
 | Alt+Enter     | Refactor      |
 
-Keys	Effect	Keys	Effect
-Ctrl+S	Save Project	Ctrl+N	New Tab
-Ctrl+L	Load Project	Alt+F4	Close Program
-Ctrl+W	Close Tab	Ctrl+C	Copy Text
-Ctrl+V	Past Text	Alt+Enter	Refactor Locally
-Ctrl+F	Find/Replace	Ctrl+G	Code Analysis
 
 ***
 
@@ -170,7 +164,7 @@ Ctrl+F	Find/Replace	Ctrl+G	Code Analysis
 
 [2] The word "grossly" here is a thin guise over my bias. I did review the new mechanism and it seemed very hard to work with. If I change my mind about that later, don't hold it against me, please
 
-[3] I've been told the <pre> tag might alleviate this bother, though I haven't been able to implement that
+[3] I've been told the \<pre\> tag might alleviate this bother, though I haven't been able to implement that
 
 [4] Read: InteliJ has a "refactor" for that anyway
 
