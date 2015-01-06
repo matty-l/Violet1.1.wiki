@@ -92,14 +92,35 @@ Various dialogs are accessible, all of which are covered in full detail in this 
 
 **Finding And Replacing**
 
-One of the most important of these dialogs is the find/replace dialog, accessible through _Menu:Program:Find_ or by pressing _Ctrl+F_ (Note that Ctrl and ⌘ are interchangeable). 
+One of the most important of these dialogs is the find/replace dialog, accessible through _Menu→Program→Find_ or by pressing _Ctrl+F_ (Note that Ctrl and ⌘ are interchangeable). 
 
 _Figure 3: Search Dialog open, highlighting the word "Object" wherever it appears in the open file, case sensitively_
 
 ![Find dialog](https://github.com/matty-l/Violet1.1/blob/master/docs/FindDialog.png)
 
-In this dialog, the features are self-evident. Typing into the top entry field will dynamically highlight all matches; clicking Enter/Return or the Find=Next button will highlight the next matching token. Finding is done on token, not inner/inter-token basis only. All options can be combined; i.e., Regex, Case Sensitive searches are allowable. The “This File Only” option is not de-selectable in this version. The subtle blue buttons on the bottom alter the opacity of the window. Replacing operates as expected.
+In this dialog, the features are self-evident. Typing into the top entry field will dynamically highlight all matches; clicking Enter/Return or the Find Next button will highlight the next matching token. Finding is done on token, not inner/inter-token basis only. All options can be combined; i.e., Regex, Case Sensitive searches are allowable. The “This File Only” option is not de-selectable in this version. The subtle blue buttons on the bottom alter the opacity of the window. Replacing operates as expected.
 
+**Replacement Implementation**
+
+It would be trivial to implement replacement on the TextArea level, especially “Replace All”; simply going into the underlying TextArea and using String methods would accomplish this in a matter of lines. We use a much more extensible system, which will be applied in the next section to local refactoring.
+
+Another inelegance of the above proposal is that it involves altering the RichTextArea class directly in a nontrivial way, when in fact we are implementing something particular to our extending SmartRichTextArea. In this way, we would strongly prefer to modify the “getStartModifier” and getEndModifer” methods that are protected-accessible in the subclass, rather than its parent.
+
+Thus, opting to “Find” a given input does nothing but create a SearchToken, and mark it within the SmartTextArea. This immutable token is solicited on the next update loop through at each getStartModifier; a static method in an auxiliary class validates, **using double dispatch against the token**, whether the given string is matched. If so, it either highlights or replaces it. Adding more functionalities to the search is in this way a trivial extension, with no more time required than to add an new enumerated type to the SearchToken and implement the given matching method.
+
+**Local Refactoring**
+
+In this way, local (within a class) refactoring becomes manageable. Once the parse has completed at least once, pressing _Alt+Enter_ will bring up the Refactor Dialog, which allows local refactoring.
+
+_Figure 4: Refactor Dialog opened, ready to refactor locally the field "data" into "myData"_
+
+![Refactor Dialog](https://github.com/matty-l/Violet1.1/blob/master/docs/RefactorDialog.png)
+
+The user navigates the caret to be placed directly before, or in the middle of a variable (methods, operators, etc., cannot be refactored by this dialog). The user then types the new variable name and clicks enter – if the refactoring is successful, then all references to that variable (not all variables by that name), are updated; otherwise, nothing happens. This is done by using the same, SearchToken double-dispatch methodology from the previous section and the ClassTree which is constructed at parse time.
+
+**Settings Dialog**
+
+The Settings Dialog is mentioned earlier – it enables the user to disable parsing, and change the color scheme as they see fit. It, as a matter of preference, does not save these settings in between sessions. The interface is accessible through Menu → Settings, and accepts any verbal or hexadecimal color encoding. Below is an example
 
 ***
 
