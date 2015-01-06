@@ -80,6 +80,12 @@ There are three ways to report errors in the GUI.
 
 3. We also involve numbers, which are displayed to the right of the text region for coding convenience. When the parser or Semantic Analyzer find an error, the line number of the error appears in pink. Hover over that line number generates a popup (which fades over time, or can closed with escape) which displays the error message. Current reports include Parser errors; i.e., code that doesn't match the grammar, duplicate variable declarations, lines that are more than 90 characters long (a stylistic complaint), undeclared variables or methods, undeclared types, and others. These errors do not stop the compiler from running, should you try and execute the project.
 
+_Figure 2: Example error balloons in semantic analysis. In the first image, the author successfully instantiates an Object on line 11, but on line 12, Violet detects the meaningless type "Shmobject". In the second image, the author successfully declares an integer "x" overwriting the field "x" in its scope, but on line 8, Violet detects a duplicate variable detection._ 
+
+![Error detection of undeclared object types](https://github.com/matty-l/Violet1.1/blob/master/docs/balloon1.png)
+
+![Error detection of duplicate variable declaration](https://github.com/matty-l/Violet1.1/blob/master/docs/balloon2.png)
+
 ***
 
 ## Footnotes
