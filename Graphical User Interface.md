@@ -142,27 +142,27 @@ _Figure 6: Code statistics for a test class with an exaggerated number of condit
 
 Figure 7: Summary of Important Accelerators
 
-> **   Keys       Effect **
+**   Keys       Effect **
 
->    Ctrl + S   Save Project
+    Ctrl + S   Save Project
 
->    Ctrl + L   Load Project
+    Ctrl + L   Load Project
 
->    Ctrl + W   Close Tab
+    Ctrl + W   Close Tab
 
->    Ctrl + F   Find / Replace
+    Ctrl + F   Find / Replace
 
->    Ctrl + N   New Tab
+    Ctrl + N   New Tab
 
->    Ctrl + C   Copy Text
+    Ctrl + C   Copy Text
 
->    Ctrl + V   Paste Text
+    Ctrl + V   Paste Text
 
->    Ctrl + G   Code Analysis
+    Ctrl + G   Code Analysis
 
->    Alt + F4   Close Program
+    Alt + F4   Close Program
 
->    Alt + Enter Refactor Locally
+    Alt + Enter Refactor Locally
 
 ***
 
