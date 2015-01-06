@@ -34,7 +34,7 @@ Several interesting questions regarding parsing arose from introducing the Java 
 
 `List〈Object〉  myList=getList(); `
 
-This could be interpreted by the grammar as either an expression, _List_, is less than another expression, _Object_, which equals a third expression _getList_ – perfectly valid! However, we’d prefer that it is interpreted as a variable declaration, and in fact the former is not valid Java code. The problem: the first derivation is shorter. Thus, unlike the _if/else_ prioritization, there is no apparently simple way to indicate to the Parser which path it should take. 
+This could be interpreted by the grammar as an expression, _List_, is less than another expression, _Object_, which equals a third expression _getList_ – perfectly valid! However, we’d prefer that it is interpreted as a variable declaration, and in fact the former is not valid Java code. The problem: the first derivation is shorter. Thus, unlike the _if/else_ prioritization, there is no apparently simple way to indicate to the Parser which path it should take. 
 
 There are three possible solutions, as we see it:
 1. _Grammatical_: edit the grammar so these problems disappear. This is not a general solution
@@ -104,7 +104,7 @@ Immediate children of the Visitor class are not recommended to be an implemented
 
 The matching process is highly efficient; the building process is not. It is pointed out in (Masaru 1986) 
 
-> “Earley, on the other hand, gave in his book a parse forest representation which takes at most O(n^3 ) space for arbitrary context-free grammars. However, the next section shows that his representation has a defect, and should not be used in natural and should not be used in natural language processing” (5.3, pg 74)
+> “Earley, on the other hand, gave in his book a parse forest representation which takes at most O(n^3 ) space for arbitrary context-free grammars. However, the next section shows that his representation has a defect, and should not be used in natural language processing” (5.3, pg 74)
 
 It is unfortunate that a great deal of sources, including prominent university sources, reference Earley as a practical and powerful parser, yet few point out this defect. We have used  (Grune 2008) significantly; he alludes to the problem, but offers the Ulgar generic parse-tree recovery method as an alternative which does operate in polynomial time; this is not practical. Sources that do mention this issue, like Stanford University’s undergraduate course on the topic, claim that “Real grammars rarely trigger this behavior.” (Schwarz 2012), though evidently this cannot be relied on. After significant effort, I was not able to enhance the Builder to accommodate for this; the neural network suffered, as some complex built in classes cannot be parsed in real time, and the system has become less stable. This is very sad.
 
