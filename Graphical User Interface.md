@@ -168,7 +168,7 @@ Figure 8: Directory of exceptions thrown and their handling
 | Written to Error Log | All **known** possible errors      | Io problem reading and writing protected or in-use data; Important visitor cannot find class object relating to class; Built-in class compile has a failure; Close-request fails for top-level DesktopController; Preferences critically corrupted; Neural Netowrk experienced a failure, like mismatched matrix dimensionality due to corrupted code or mismatched program versions |
 | Internal Observable  | Intermediary logs                  |    (These are non-printed logs that have not yet been displayed). E.g., missing lang log in-between program executions. |
 | Ignore               | [1] FX Null Pointer. [2] Preferences/last open file or directory missing      |    [1] Nobody but god knows. [2] Somebody deleted or moved a file or folder that was open last time.  |
-| Crash the Program    | [1] Unexpected Critical Exceptions. [2] Missing Neural Matrix. [3] Missing .class file      |    [1] If I know I'd fix 'em |
+| Crash the Program    | [1] Unexpected Critical Exceptions. [2] Missing Neural Matrix. [3] Missing .class file      |    [1] If I know I'd fix 'em [2] Somebody deleted the pre-trained matrix. [3] Somebody deleted a file critical to the program's execution. |
 | Other                | Non-terminating loop on alternate thread      |    See "Early Parse-Forest Failure |
 
 ***
