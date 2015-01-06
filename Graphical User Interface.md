@@ -142,6 +142,12 @@ _Figure 6: Code statistics for a test class with an exaggerated number of condit
 
 Figure 7: Summary of Important Accelerators
 
+| Keys          | Effect        |
+| ------------- |:-------------:|
+| Ctrl+s        | right-aligned |
+| col 2 is      | centered      |
+| zebra stripes | are neat      |
+
 Keys	Effect	Keys	Effect
 Ctrl+S	Save Project	Ctrl+N	New Tab
 Ctrl+L	Load Project	Alt+F4	Close Program
