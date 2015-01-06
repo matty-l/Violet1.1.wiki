@@ -122,6 +122,37 @@ The user navigates the caret to be placed directly before, or in the middle of a
 
 The Settings Dialog is mentioned earlier – it enables the user to disable parsing, and change the color scheme as they see fit. It, as a matter of preference, does not save these settings in between sessions. The interface is accessible through Menu → Settings, and accepts any verbal or hexadecimal color encoding. Below is an example
 
+![Settings Dialog](https://github.com/matty-l/Violet1.1/blob/master/docs/Settings.png)
+
+Neural Evaluation Dialog
+
+The Stasticial Neural Evaluation-Addressing Capturer (S.N.E.A.K [5]), accessible by pressing Ctrl+G once the parse has completed at least once, generates a set of statistical advice about your code.
+
+The dialog is a self-designed neural network, the details of the structure of which are discussed in its respective section. The network, a self-organizing map, is premised on unsupervised learning. The system is pre-trained on the built-in Java classes and iterated to a medium-well (a compromise degree that errs towards over-training). The closest vectorization of built-in code to your code is determined by the network. Then, the magnitude of the difference between the respective terms of the vectorizations is used to evaluate whether particular node types are under or over-used.
+
+In Appendix B, we discuss the method of class-tree vectorization. The important thing is that the methodology produces from a class tree a finite vector representing the class with terms between 0 and 1 (as required by the input to an SOM). Although mathematically the vectorization function should be injective, we settle on weak injectivity for ease of coding, as discussed in the appropriate section. 
+
+The effectiveness is based on one key principle: **there is a quantifiable structural component to elegance**. We attempt here, without rigidly understanding that quantization, to analyze and make use of it.
+
+_Figure 6: Code statistics for a test class with an exaggerated number of conditional statements_
+
+![Neural Code Statistics](https://github.com/matty-l/Violet1.1/blob/master/docs/CodeStats.png)
+
+## Summary of Important Accelerators ("Hot-Keys")
+
+Figure 7: Summary of Important Accelerators
+
+**   Keys       Effect **
+   Ctrl + S   Save Project
+   Ctrl + L   Load Project
+   Ctrl + W   Close Tab
+   Ctrl + F   Find / Replace
+   Ctrl + N   New Tab
+   Ctrl + C   Copy Text
+   Ctrl + V   Paste Text
+   Ctrl + G   Code Analysis
+   Alt + F4   Close Program
+   Alt + Enter Refactor Locally
 ***
 
 ## Footnotes
@@ -133,3 +164,5 @@ The Settings Dialog is mentioned earlier – it enables the user to disable pars
 [3] I've been told the <pre> tag might alleviate this bother, though I haven't been able to implement that
 
 [4] Read: InteliJ has a "refactor" for that anyway
+
+[5] The letter K is substituted in place of the letter C for obvious reasons
