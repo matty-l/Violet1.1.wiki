@@ -18,11 +18,11 @@ As opposed to a supervised learning machine, our network is feed-forward but doe
 
 ## Results
 
-We find the results extremely supportive of our methodology. For more information and an informal study of our effectiveness, see Appendix A.
+We find the results extremely supportive of our methodology. For more information and an informal study of our effectiveness, see Appendix B.
 
 ## Difference Vector
 
-We use the difference vector to compute code elegance. The vectorized form of your program is fed into the pre-trained SOM; the “winning” row of the SOM’s weight matrix, i.e, the row that most closely matches your program  [11] is grabbed. The difference vector is the term-wise difference of your code from the output matrix row.  The magnitude of each term-wise difference determines whether the code matches closely, fairly closely, or not closely at all. These boundaries are empirically decided. The assigned grade is related to the magnitude of this difference vector, and is effectively meaningless but none-the-less fun.
+We use the difference vector to compute code elegance. The vectorized form of your program is fed into the pre-trained SOM; the “winning” row of the SOM’s weight matrix, i.e, the row that most closely matches your program  [11] is grabbed. The difference vector is the term-wise difference of your code from the output matrix row.  The magnitude of each term-wise difference determines whether the code matches closely, fairly closely, or not closely at all. These boundaries are empirically decided. The assigned grade is related to the magnitude of this difference vector, and is effectively meaningless but none-the-less fun. For a mathematical musing on this topic, see Appendix A.
 
 ## Elegance 
 
