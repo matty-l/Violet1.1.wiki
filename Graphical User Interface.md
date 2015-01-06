@@ -86,6 +86,21 @@ _Figure 2: Example error balloons in semantic analysis. In the first image, the 
 
 ![Error detection of duplicate variable declaration](https://github.com/matty-l/Violet1.1/blob/master/docs/balloon2.png)
 
+### Dialogs
+
+Various dialogs are accessible, all of which are covered in full detail in this section.
+
+**Finding And Replacing**
+
+One of the most important of these dialogs is the find/replace dialog, accessible through _Menu:Program:Find_ or by pressing _Ctrl+F_ (Note that Ctrl and ⌘ are interchangeable). 
+
+_Figure 3: Search Dialog open, highlighting the word "Object" wherever it appears in the open file, case sensitively_
+
+![Find dialog](https://github.com/matty-l/Violet1.1/blob/master/docs/FindDialog.png)
+
+In this dialog, the features are self-evident. Typing into the top entry field will dynamically highlight all matches; clicking Enter/Return or the Find=Next button will highlight the next matching token. Finding is done on token, not inner/inter-token basis only. All options can be combined; i.e., Regex, Case Sensitive searches are allowable. The “This File Only” option is not de-selectable in this version. The subtle blue buttons on the bottom alter the opacity of the window. Replacing operates as expected.
+
+
 ***
 
 ## Footnotes
