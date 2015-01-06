@@ -34,11 +34,11 @@ Consider the method μ as follows:
 `void foo( ){x=3;}`
  If assignment statements are given the identifier x1, variable expressions the id x2, and integer constants the id x3, then this method would be defined as μ={z,x1,x2,x3} (we traverse from left to right to ensure uniqueness). Furthermore, the assignment statement would be defined as e_assign = {x2,x2,x3}, the variable expression as e_var={x2}, and the integer constant expression as e_int={x3}. Clearly, |e|=1 for all constants.
 
-** Definition 3: The Quantization Function, Qn **
+**Definition 3: The Quantization Function, Qn**
 
 We denote the quantization function Qn (e)=q∶ C* → V^n to be a function that maps an arbitrary parse node to a finite vector of real numbers in the range (0,1]. We require (1) that Qn be defined over its entire domain, and (2) that all inputs map to vectors of the same size n, though that size can be arbitrarily large. Furthermore, (3) Qn must be injective or else our quantization would consider two classes that might evaluate differently when run under JLS rules to be equivalent (we will relax this requirement later).
 
-**Example 3: Constructing Q_n (μ)**
+**Example 3: Constructing Qn(μ)**
 
 We attempt to construct  Qn (μ) under these circumstances. In particular, we look for Qn (μ): M→V^n where Qn (μ)⊂Q. We propose several unusable, one mathematically viable, and one practical method of doing so.
 
