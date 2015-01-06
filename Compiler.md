@@ -1,14 +1,16 @@
+# Section 2: The Compiler
+
 The compiler currently consists of a Lexer, Parser, and Semantic Analyzer. None of these classes use any external packages; the Lexer uses in part the Java standard Regex package, but the Context Free Grammar (CFG) class used in the Parser is entirely custom built, as is the CFG Matcher and various tree building classes. (The Lexer is custom built too, but the regular expression matcher is a built-in Java feature, making the job slightly easier to design).
 
-# The Scanner / Lexer
+## The Scanner / Lexer
 
 The scanner is a minimalist  procedure, amounting to under 200 lines.
 
-## Regular Expressions
+### Regular Expressions
 
 It has, statically defined, a set of regular expression wrappers type-defined by the interface Rule which has three methods: matches, hitEnd, and getTokenID. Implementing classes contain either a regular expression, or a slight variant on one that might use internal states to do a more complex recognition (like recognizing strings and block comments); the two methods matches, and hitEnd are taken directly from the regular expression underlying the Rule. The identifier is an enumerated one that represents the token type to be passed on if the rule is matched. 
 
-## Matching
+### Matching
 
 The single public method in the Scanner is getNextToken. It attempts to collect from the unmatched characters in its input, sequentially, the longest possible sequence such that there are still rules that match. We only eliminate a rule from the set of matching rules if the hitEnd method returns false (see the Regular Expression class), but we only accept the sequence by a rule if the matches method returns true. As the rules are iterated through sequentially, their ordering in the static list defined their priority; if multiple rules match the step before no rules match, then the last rule to be matched is accepted. 
 
@@ -16,7 +18,7 @@ To parse a sequence of n characters given k rules takes time O(n,k⋅n) time. As
 
 # The Parser
 
-## Context Free Grammars 
+### Context Free Grammars 
 
 The context free grammar class is a fail-slow, easy-to-read and easy-to-operate structure.  Explicit instructions on its usage are given in its JavaDocs. It totals about 50 lines of code. The only argument a CFG accepts is a string constructor; constructing the Bantam grammar is done by the concatenation of the strings:
 
@@ -26,7 +28,7 @@ _Figure 9: Snippet of Bantam Java encoding_
 
 The constructor string is extremely easy to read, and what’s better, trivial to debug. The entire encoding took only a few minutes to input and a few more to fix up! Adding more features is also a trivial task, as evidenced by the extreme flexibility of the CFG class. The capital letters are a convention, the CFG gladly accepts anything that has a production rule as a non-terminal, and anything that does not as a terminal; thus, there is no such thing as a malformed grammar. Want to add unreachable rules? Go ahead, waste your time, the grammar won’t stop you.
 
-## Java 7 Grammar and its Side-Effects
+### Java 7 Grammar and its Side-Effects
 
 A major improvement to this version is the inclusion of the Java 7 Grammar (and later again, C88). This was a demonstration of the ease of use of the Context Free Grammar class. In addition, a more advanced CFG was developed, as explained in the next section. 
 
@@ -49,7 +51,7 @@ By default, the Advanced Grammar has been given prioritization functionalities f
 
 We might conclude from this discussion that **the Java 7 grammar is not context free**. Context free (by which, formally, we mean _deterministic_ context free), by definition, must be recognizable by a pushdown automata. In this case, we are also attempting to imbue the automata with additional prowess, something that is not feasible mathematically. We might conclude that the grammar given by (Gosling 2013) is something slightly more than context free and that a context free grammar parser is insufficient for parsing it. This does not mean that there does not exist an equivalent grammar for Java 7 that is, in fact, context free.
 
-## Matching 
+### Matching  (Details)
 
 There are three accepted types of CFG parsers [2]: top-down parsers, parser-generators, and chart-based parsers.
 
@@ -65,7 +67,7 @@ Where Earley writes about a look-ahead token in his original paper, we have dism
 
 Our parser runs in O(n^3) in worst case, but reduces to O(n) time for LR(k) grammars. For the LR-like grammar of the Bantam language, the real time probably falls somewhere in-between. It might be fair to expect that our grammar has a high constant factor of time complexity, given the simplicity of its implementation. There are several optimizations readily available.
 
-# The Semantic Analyzer
+## The Semantic Analyzer
 
 The semantic analysis process kills several birds with several stones. Two grievances with the elegancy of JLex’s semantic analysis process were (1) their massive list of ASTNode classes spanning thousands of lines, many of which were redundant, and (2) their overloading of visitor methods using the same number of parameters. Our solution to the first forces on us a solution to the second, makes us dependent on the **Visitor Pattern**, and greatly enhances our appeal to the **Expert Pattern** (something subtly lost in JLex’s parsing technique).
 
@@ -79,7 +81,7 @@ Our visitors still need to store the information – it might be nice, when gene
 
 We note that we have built a symbol table class as a utility for visitors.  
 
-## Class Tree
+### Class Tree
 
 The class tree is a self-built structure for containing parsing information in a less-raw form than the syntax tree. It contains information about the methods and fields (with reference to the appropriate ASTNodes). It contains information about finalization, pointers to the parent class-tree-node, and other useful information.
 
@@ -89,18 +91,18 @@ There are two constructors for the class tree node – one takes a RawSyntaxTree
 
 Retrieval of these classes utilizes the fact that our parser is built in java. The compiler reflects against the run-time String class to retrieve its source location. It then iterates the source package for other classes, and populates a static class tree with them. The most important of these is the Object class. If this fails (see the table of internal exceptions in the GUI section), the Object class and String class are added as dummy classes to the tree so that the program can run on a limp instead of crash and burn dramatically.
 
-## Gentrification of The Node Type To Handle All Grammars
+### Gentrification of The Node Type To Handle All Grammars
 
 With the inclusion of Java 7, we require diversified semantic node types. As before, we would consider a solution that required a map or series of conditionals to determine which node type to assign an inelegant solution. Rather, we use the built-in static lookup of the generic Enum class with a parameterized Class type of the specified grammar. The primary benefit is this: correct assignment is created without the ASTNode class being aware of either (1) the different grammars accessible to it or even (2) the number of different grammars it must handle. The ASTNode class is now general enough to handle all possible grammars without extension
 
-## Gentrification of the Visitor Class To Fit Arbitrary Grammars
+### Gentrification of the Visitor Class To Fit Arbitrary Grammars
 
 The structure of the Visitor class was updated to fit a more sophisticated and versatile design. A grandparent Visitor class still resides over its children, with a new non-final, protected defaultVisit method that determines the behavior of non-overwritten visits. In this way, if for efficiency it was desirable that the Visitor did not automatically traverse the whole parse tree, that would trivial to implement; if a pre or post traversal was more useful, that too would be an easy specification.
 Immediate children of the Visitor class are not recommended to be an implemented class. Rather, the children are BantamVisitor or Java7Visitor or etc., which contain, with default behavior, all the visiting methods associated with non-abstract Nodes of the time that the children must handle. Extending children implement those methods as is fit. In this way, the expanded capacity for node types is met with a flexible Visitor infrastructure , a critical feature since semantic analysis is entirely Visitor based with little help from the parser.
 
-# Failures
+## Failures
 
-##  Earley Parse-Forest Recovery 
+###  Earley Parse-Forest Recovery 
 
 The matching process is highly efficient; the building process is not. It is pointed out in (Masaru 1986) 
 
@@ -108,7 +110,7 @@ The matching process is highly efficient; the building process is not. It is poi
 
 It is unfortunate that a great deal of sources, including prominent university sources, reference Earley as a practical and powerful parser, yet few point out this defect. We have used  (Grune 2008) significantly; he alludes to the problem, but offers the Ulgar generic parse-tree recovery method as an alternative which does operate in polynomial time; this is not practical. Sources that do mention this issue, like Stanford University’s undergraduate course on the topic, claim that “Real grammars rarely trigger this behavior.” (Schwarz 2012), though evidently this cannot be relied on. After significant effort, I was not able to enhance the Builder to accommodate for this; the neural network suffered, as some complex built in classes cannot be parsed in real time, and the system has become less stable. This is very sad.
 
-## Error in Jl7
+### Error in Jl7
 
 The Java Language Specification (Gosling 2013) enumerates Java 7 grammar in Chapter 18. There is, here, a mistake in the Java grammar in which the authors omit the correct for-loop syntax in that expression’s initialization. The correct grammar is given in the proceeding expository section of the Jl7.
 ***
