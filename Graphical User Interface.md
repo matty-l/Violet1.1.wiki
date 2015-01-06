@@ -138,7 +138,7 @@ _Figure 6: Code statistics for a test class with an exaggerated number of condit
 
 ![Neural Code Statistics](https://github.com/matty-l/Violet1.1/blob/master/docs/CodeStats.png)
 
-## Summary of Important Accelerators ("Hot-Keys")
+### Summary of Important Accelerators ("Hot-Keys")
 
 Figure 7: Summary of Important Accelerators
 
@@ -155,6 +155,21 @@ Figure 7: Summary of Important Accelerators
 | Alt+F4        | Close Program |
 | Alt+Enter     | Refactor      |
 
+### Handling Internal Exceptions
+
+The interface uses several tools to report an eclectic range of possible errors that happen internally, independent of user code. These are summarized in the following table
+
+Figure 8: Directory of exceptions thrown and their handling
+
+| Method of Handling   | Type of Problem           | Possible Cause |
+| -------------------- |:-------------------------:| --------------:|
+| Output Panel         | Built-in-loading problem           | $1600 |
+| Pop-Up               | Neural Construction                |   $12 |
+| Written to Error Log | All **known** possible errors      |    $1 |
+| Internal Observable  | Intermediary logs                  |    $1 |
+| Ignore               | [1] FX Null Pointer. [2] Preferences/last open file or directory missing      |    $1 |
+| Crash the Program    | [1] Unexpected Critical Exceptions. [2]Missing Neural Matrix. [3] Missing .class file      |    $1 |
+| Other                | Non-terminating loop on alternate thread      |    $1 |
 
 ***
 
