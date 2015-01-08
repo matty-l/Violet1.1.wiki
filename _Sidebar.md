@@ -1,6 +1,6 @@
 [Home](https://github.com/matty-l/Violet1.1/wiki)
 
-[The IDE](https://github.com/matty-l/Violet1.1/wiki/Graphical-User-Interface)
+[The IDE](https://github.com/matty-l/Violet1.1/wiki/The-IDE)
 
 [The Compiler](https://github.com/matty-l/Violet1.1/wiki/Compiler)
 
