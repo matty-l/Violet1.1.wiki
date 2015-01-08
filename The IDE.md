@@ -1,5 +1,7 @@
 # Section 1: The GUI
 
+This section explores Violet's home-made integrated development environment, which combines a custom compiler with a custom graphical user interface. This section discusses the core features of the interface, including its layout (directory control, multi-tab support, etc.), debugging features (semantic and syntax highlighting, semantic error checking, refactoring, etc.) and various dialogs. This section also covers design decision on the backend and elegance decisions about the code. The code is designed to comply with object-oriented design principles as much as possible.
+
 ## Directory Panel
 
 The directory panel is the leftmost frame, and it displays the files and folders with their respective icons in the current directory. Clicking on a folder opens the folder in the frame; clicking on a file opens the file in the Text Editor region (clicking on an open folder closes it). Files and folders that cannot be opened are marked as such. The filter field in the bottom of the area restricts the files shown to the ones that contain the filtered phrase; the panel is dynamically updated with input from the filter. The Choose Directory button brings up the standard dialog window for navigating to a directory, and switches the top-level directory in the frame to the chosen folder. The directory panel remembers the last top-level directory visited and automatically restores it at session start-up
